@@ -1,8 +1,10 @@
+// Query selectors for the game container and buttons.
 const gameContainer = document.querySelector(".game-container");
 const upButton = document.querySelector(".up-button");
 const downButton = document.querySelector(".down-button");
 const selectButton = document.querySelector(".select-button");
 
+// Story and choices.
 const scenes = {
   intro: {
     prompt:
@@ -40,16 +42,46 @@ const scenes = {
     prompt: "You turn the TV off and a pang of guilt hits you.",
     choices: [{text: "", next: ""}],
   },
+
+  // Endings.
+
   ending1: {
     prompt:
       "COWARD: You leave the package there but you know that won't stop them from trying. It's only a matter of time before your actions catch back up to you.",
     choices: [{text: "Restart?", next: "intro"}],
   },
+  ending2: {
+    prompt:
+      "BACK AGAIN: The reitual succeeeds but you feel sorry you weren't able to help this lost soul. However, you can't help anyone if you get your body snatched.",
+    choices: [{text: "Restart?", next: "intro"}],
+  },
+  ending3: {
+    prompt:
+      "UNFINISHED WORK: You feel sorry you're puppetting someone that tried to help you, but you have a family to avenge and to achieve your goals you need a body.",
+    choices: [{text: "Restart?", next: "intro"}],
+  },
+  ending4: {
+    prompt:
+      "FLAMES: The house erupts into flames. Your insatiable quest for revenge has led you back to what started it all.",
+    choices: [{text: "Restart?", next: "intro"}],
+  },
+  ending5: {
+    prompt:
+      "FUSED: The ritual backfires and both souls are fused together. With the investigators experience, maybe getting revenge will be easier now.",
+    choices: [{text: "Restart?", next: "intro"}],
+  },
+  ending6: {
+    prompt:
+      "REST: With control of your own body again and the full story, you understand how to help this spirit find peace. You return their vessel, the tape, to the ruin of their family home. Performing a cleansing ceremony to lay not only them, but their family to rest once and for all. Next, to have your apprentice hunt down the witch that caused this all, you are retired after all.",
+    choices: [{text: "Restart?", next: "intro"}],
+  },
 };
 
+// Initialize the current scene and selected choice.
 let currentScene = "intro";
 let selectedChoice = 0;
 
+// Function to render the current scene and choices.
 function renderScene() {
   const scene = scenes[currentScene];
   const choiceMarkup = scene.choices
@@ -71,6 +103,7 @@ function renderScene() {
 	`;
 }
 
+// Function to move the selection up or down.
 function moveSelection(direction) {
   const choiceCount = scenes[currentScene].choices.length;
   selectedChoice = (selectedChoice + direction + choiceCount) % choiceCount;
@@ -83,10 +116,26 @@ function selectChoice() {
   if (currentScene === "ending1") {
     window.unlockEnding(1);
   }
+  if (currentScene === "ending2") {
+    window.unlockEnding(2);
+  }
+  if (currentScene === "ending3") {
+    window.unlockEnding(3);
+  }
+  if (currentScene === "ending4") {
+    window.unlockEnding(4);
+  }
+  if (currentScene === "ending5") {
+    window.unlockEnding(5);
+  }
+  if (currentScene === "ending6") {
+    window.unlockEnding(6);
+  }
   selectedChoice = 0;
   renderScene();
 }
 
+// Event listeners for the buttons.
 upButton.addEventListener("click", () => moveSelection(-1));
 downButton.addEventListener("click", () => moveSelection(1));
 selectButton.addEventListener("click", selectChoice);
