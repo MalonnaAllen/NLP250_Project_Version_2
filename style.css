@@ -180,16 +180,33 @@ footer {
   background-position: center;
   background-size: cover;
 }
-/* 
+
 .ending-card[data-ending="2"]::before {
-  background-image: url("images/TBD.png");
+  background-image: url("images/relief.png");
   background-position: center;
   background-size: cover;
 }
- */
 
 .ending-card[data-ending="3"]::before {
   background-image: url("images/smile.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.ending-card[data-ending="4"]::before {
+  background-image: url("images/fire.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.ending-card[data-ending="5"]::before {
+  background-image: url("images/together.png");
+  background-position: center;
+  background-size: cover;
+}
+
+.ending-card[data-ending="6"]::before {
+  background-image: url("images/true.png");
   background-position: center;
   background-size: cover;
 }
