@@ -9,10 +9,17 @@
   <body class="background">
     <!-- Navigation Bar -->
     <nav class="navbar">
-      <a href="index.html">HOME</a>
-      <a href="play.html">PLAY</a>
-      <a href="endings.html">LIBRARY</a>
-      <a href="about.html">CREDITS</a>
+      <button class="navbar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-links" id="primary-navigation">
+        <a href="index.html">HOME</a>
+        <a href="play.html">PLAY</a>
+        <a href="endings.html">LIBRARY</a>
+        <a href="about.html">CREDITS</a>
+      </div>
     </nav>
 
     <!-- Ending Content -->
@@ -58,6 +65,7 @@
 
     <!-- Scripts -->
     <script src="scripts/nav_hover.js"></script>
+    <script src="scripts/nav_toggle.js"></script>
     <script src="scripts/background_music.js"></script>
     <script src="scripts/endings.js"></script>
   </body>

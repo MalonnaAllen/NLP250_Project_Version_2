@@ -54,12 +54,17 @@ a {
   box-sizing: border-box;
   display: flex;
   font-size: 30px;
-  gap: 12px;
   padding: 16px 24px;
   position: sticky;
   top: 0;
   width: 100%;
   z-index: 100;
+}
+
+.navbar-links {
+  display: flex;
+  flex: 1;
+  gap: 12px;
 }
 
 .navbar a {
@@ -68,9 +73,14 @@ a {
   box-shadow: 2px 2px 4px #666666;
   color: #adadad;
   flex: 1;
+  min-width: 0;
   padding: 12px 16px;
   text-align: center;
   text-decoration: none;
+}
+
+.navbar-toggle {
+  display: none;
 }
 
 .navbar a:hover,
@@ -238,6 +248,48 @@ footer {
 @keyframes sharp-blink-animation {
   50% {
     visibility: hidden;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .navbar-toggle {
+    align-items: center;
+    background: transparent;
+    border: 2px solid #adadad;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .navbar-toggle span {
+    background-color: #adadad;
+    display: block;
+    height: 3px;
+    width: 28px;
+  }
+
+  .navbar-toggle:hover,
+  .navbar-toggle:focus-visible {
+    background-color: #0029bf;
+  }
+
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .navbar.is-expanded .navbar-links {
+    display: flex;
   }
 }
 
